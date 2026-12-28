@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Reducerile mele</title>
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#17211b;--mut:#5c6a61;--line:#d9dfd9;--act:#14603c;--acti:#fff;--tag:#ffd93b;--tagi:#241d00;--bad:#a52a1c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111613;--card:#1a211d;--ink:#e9efea;--mut:#9aa99f;--line:#2d3831;--act:#7fd6a4;--acti:#0b2416;--bad:#ff9a8a;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:auto;padding:20px 16px 90px}
+h1{font-size:24px;margin:0;letter-spacing:-.02em}h2{font-size:18px;margin:28px 0 8px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--act);color:var(--acti);border-color:var(--act);font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tabs{display:flex;gap:4px;margin:18px 0;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--mut)}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--act);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row [aria-pressed=true]{background:var(--act);color:var(--acti);border-color:var(--act)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line)}
+.list li:first-child{border:0}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{background:var(--tag);color:var(--tagi);font-weight:700;border-radius:6px;padding:4px 0;width:58px;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.pr{font-weight:700;font-variant-numeric:tabular-nums}s{color:var(--mut);font-weight:400;font-size:14px}
+a{color:var(--act)}.nume{color:var(--ink);text-decoration:none}a.nume:hover{text-decoration:underline}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px}
+.x{border:0;background:none;color:var(--mut);padding:8px;min-width:44px}
+#st{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px}
+#st.bad{background:var(--bad);color:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Reducerile mele</h1><button id="iesi" class="x" hidden>Deconectează</button></div>
+
+<section id="login" hidden>
+<p>Conectează pagina la proiectul tău de pe GitHub. O faci o singură dată pe fiecare dispozitiv.</p>
+<form id="fl">
+<label for="repo">Proiectul</label><input id="repo" autocapitalize="off" spellcheck="false" required>
+<label for="tok">Cheia de acces GitHub</label><input id="tok" type="password" autocomplete="off" required>
+<p class="mut">Rămâne doar în browserul acesta și e trimisă doar către GitHub.</p>
+<button class="p">Conectează</button>
+</form>
+</section>
+
+<section id="app" hidden>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-controls="p1">Reduceri</button>
+<button role="tab" id="t2" aria-controls="p2">Produsele mele</button>
+</div>
+<div id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="top"><span id="cand" class="mut"></span><button id="cauta" class="p">Caută acum</button></div>
+<div id="filtre" class="row" style="margin-top:14px"></div>
+<div id="oferte"></div>
+</div>
+<div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<form id="fp">
+<label for="nume">Produs</label><input id="nume" placeholder="de ex. piept de pui" required>
+<label for="marci">Doar mărcile (opțional)</label><input id="marci" placeholder="de ex. Agricola, Fragedo">
+<label for="fara">Fără (opțional)</label><input id="fara" placeholder="de ex. afumat">
+<label id="lm">Magazine</label><div id="mag" class="row" role="group" aria-labelledby="lm"></div>
+<p class="mut">Nu alegi niciunul = toate magazinele.</p>
+<div class="row" style="margin-top:12px"><button class="p" id="add">Adaugă</button><button type="button" id="renunta" hidden>Renunță</button></div>
+</form>
+<h2 id="cate"></h2>
+<ul id="lista" class="list"></ul>
+<h2>Nu vreau niciodată</h2>
+<form id="fe"><label for="excl">Cuvinte, separate prin virgulă</label><input id="excl" placeholder="de ex. biscuiti, croissant">
+<div style="margin-top:12px"><button>Salvează</button></div></form>
+</div>
+</section>
+</main>
+<div id="st" role="status" hidden></div>
+<script>
+const $=i=>document.getElementById(i),M=['Kaufland','Lidl','Auchan'];
+let cfg=null,lista=[],exclude=[],shaL,stare=null,filtru='',edit=-1,alese=new Set(),coada=Promise.resolve(),tst;
+const mem={get(){try{return JSON.parse(localStorage.getItem('reduceri'))}catch{return null}},set(v){try{v?localStorage.setItem('reduceri',JSON.stringify(v)):localStorage.removeItem('reduceri')}catch{}}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function spune(t,bad,stai){clearTimeout(tst);$('st').textContent=t;$('st').className=bad?'bad':'';$('st').hidden=false;if(!stai)tst=setTimeout(()=>$('st').hidden=true,bad?8000:3000)}
+async function gh(cale,opt={}){
+  let r;try{r=await fetch('https://api.github.com/repos/'+cfg.repo+cale,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.tok}})}
+  catch{throw Object.assign(Error('Nu mă pot conecta la GitHub. Verifică internetul.'),{s:0})}
+  if(!r.ok)throw Object.assign(Error({401:'Cheia de acces nu e bună sau a expirat.',403:'Cheia de acces nu are permisiunile necesare.',404:'Nu găsesc proiectul sau fișierul. Verifică numele și cheia.',409:'Lista s-a schimbat între timp.'}[r.status]||'GitHub a răspuns cu eroarea '+r.status+'.'),{s:r.status});
+  return r.status==204?null:r.json().catch(()=>null)}
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const enc=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
+const buc=t=>t.split(',').map(x=>x.trim()).filter(Boolean);
+const igiena=t=>t.replace(/[#:@\n]/g,' ').replace(/\s+/g,' ').trim();
+const parti=t=>buc(igiena(t)).map(x=>x.replace(/^[-•\s]+/,'')).filter(Boolean);
+function citeste(t){lista=[];exclude=[];
+  for(let l of t.replace(/^\ufeff/,'').split('\n')){l=l.split('#')[0].trim().replace(/^[-•\s]+/,'');if(!l)continue;
+    const i=l.indexOf(':'),n=(i<0?l:l.slice(0,i)).trim(),b=i<0?[]:buc(l.slice(i+1));if(!n)continue;
+    if(n.toLowerCase()=='exclude'){exclude.push(...b.map(x=>x.replace(/^-\s*/,'')));continue}
+    lista.push({n,m:b.filter(x=>!/^[-@]/.test(x)),f:b.filter(x=>x[0]=='-').map(x=>x.slice(1).trim()),s:b.filter(x=>x[0]=='@').map(x=>x.slice(1).trim().toLowerCase())})}}
+const scrie=()=>'# Lista se modifică din pagina web. Poți edita și aici: produs: Marcă, -exclus, @magazin\n\n'+lista.map(p=>p.n+': '+[...p.m,...p.f.map(x=>'-'+x),...p.s.map(x=>'@'+x)].join(', ')).join('\n')+(exclude.length?'\n\nexclude: '+exclude.join(', '):'')+'\n';
+async function iaLista(){const r=await gh('/contents/lista.txt');shaL=r.sha;citeste(dec(r.content))}
+async function iaStare(){try{stare=JSON.parse(dec((await gh('/contents/stare.json')).content))}catch(e){if(e.s!=404)throw e;stare=null}}
+function salveaza(){const t=scrie();arata();spune('Se salvează...',0,1);
+  coada=coada.then(async()=>{const pune=()=>gh('/contents/lista.txt',{method:'PUT',body:JSON.stringify({message:'Actualizez lista',content:enc(t),sha:shaL})});
+    let r;try{r=await pune()}catch(e){if(e.s!=409)throw e;shaL=(await gh('/contents/lista.txt')).sha;r=await pune()}
+    shaL=r.content.sha;spune('Salvat')}).catch(async e=>{spune('Nu s-a salvat. '+e.message,1);try{await iaLista();arata()}catch{}})}
+function arata(){
+  $('cate').textContent=lista.length==1?'1 produs urmărit':lista.length+(lista.length%100>19||(lista.length&&lista.length%100==0)?' de':'')+' produse urmărite';
+  $('lista').replaceChildren(...lista.map((p,i)=>{const li=el('li'),g=el('div','grow');g.append(el('div','',p.n));
+    const d=[p.m.length?p.m.join(', '):'orice marcă',p.s.length?'doar '+p.s.map(x=>M.find(m=>m.toLowerCase()==x)||x).join(', '):'toate magazinele'];if(p.f.length)d.push('fără '+p.f.join(', '));
+    g.append(el('div','mut',d.join(' · ')));
+    const e=el('button','x','Editează'),x=el('button','x','Șterge');e.setAttribute('aria-label','Editează '+p.n);x.setAttribute('aria-label','Șterge '+p.n);
+    e.onclick=()=>{edit=i;$('nume').value=p.n;$('marci').value=p.m.join(', ');$('fara').value=p.f.join(', ');alese=new Set(p.s);forma();$('fp').scrollIntoView({block:'center'});$('nume').focus()};
+    x.onclick=()=>{if(confirm('Ștergi „'+p.n+'” din listă?')){lista.splice(i,1);goleste();salveaza()}};
+    li.append(g,e,x);return li}));
+  $('lista').hidden=!lista.length;if(document.activeElement!=$('excl'))$('excl').value=exclude.join(', ');forma();oferte()}
+function forma(){$('add').textContent=edit<0?'Adaugă':'Salvează';$('renunta').hidden=edit<0;
+  $('mag').replaceChildren(...M.map(m=>{const k=m.toLowerCase(),b=el('button','',m);b.type='button';b.setAttribute('aria-pressed',alese.has(k));b.onclick=()=>{alese.has(k)?alese.delete(k):alese.add(k);b.setAttribute('aria-pressed',alese.has(k))};return b}))}
+function goleste(){edit=-1;alese=new Set();$('fp').reset();forma()}
+function oferte(){
+  const nume=new Set(lista.map(p=>p.n)),azi=new Date().toLocaleDateString('sv'),z=$('oferte');
+  const o=((stare&&stare.oferte)||[]).filter(x=>x.produse.some(p=>nume.has(p))&&(!x.expira||x.expira>=azi)).sort((a,b)=>(b.procent||0)-(a.procent||0));
+  $('cand').textContent=stare&&stare.actualizat?'Verificat '+new Date(stare.actualizat).toLocaleString('ro',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Încă neverificat';
+  $('filtre').replaceChildren(...['',...M].map(m=>{const b=el('button','',(m||'Toate')+' '+o.filter(x=>!m||x.magazin==m).length);b.setAttribute('aria-pressed',filtru==m);b.onclick=()=>{filtru=m;oferte()};return b}));
+  z.replaceChildren();
+  if(stare&&(stare.cazute||[]).length)z.append(el('p','mut','Ultima dată nu s-au putut citi: '+stare.cazute.join(', ')+'.'));
+  let gol=1;for(const m of M){const a=o.filter(x=>x.magazin==m);if(!a.length||(filtru&&filtru!=m))continue;gol=0;z.append(el('h2','',m));const u=el('ul','list');
+    for(const x of a){const li=el('li'),g=el('div','grow'),url=/^https:\/\//.test(x.link)?x.link:'';li.append(el('span','tag',x.procent?'-'+x.procent+'%':'ofertă'));
+      const n=el(url?'a':'div','nume',x.nume);if(url){n.href=url;n.target='_blank';n.rel='noopener'}g.append(n);
+      const p=el('div','pr',x.pret+' lei ');if(x.vechi)p.append(el('s','',x.vechi+' lei'));g.append(p);
+      const d=[x.card&&'cu '+x.card,x.detalii,x.valabil&&'valabil '+x.valabil].filter(Boolean).join(' · ');if(d)g.append(el('div','mut',d));li.append(g);u.append(li)}z.append(u)}
+  if(gol)z.append(el('p','mut',stare&&stare.actualizat?'Nicio reducere la produsele tale acum. Verificarea se face singură în fiecare zi la prânz.':'Apasă „Caută acum” pentru prima verificare.'))}
+function tab(n){for(const i of[1,2]){$('t'+i).setAttribute('aria-selected',i==n);$('p'+i).hidden=i!=n}}
+async function cauta(){const b=$('cauta'),v=stare&&stare.actualizat;b.disabled=true;b.textContent='Caut...';
+  try{await coada;const rp=await gh('');await gh('/actions/workflows/reduceri.yml/dispatches',{method:'POST',body:JSON.stringify({ref:rp.default_branch})});
+    spune('Caut în magazine. Durează câteva minute.',0,1);let ok=0;
+    for(let i=0;i<40&&!ok;i++){await new Promise(r=>setTimeout(r,window.PAS||12000));if(!cfg)return;try{await iaStare()}catch(e){if(e.s)throw e}ok=stare&&stare.actualizat&&stare.actualizat!=v}
+    if(ok){oferte();spune('Gata, reducerile sunt la zi')}else spune('Durează mai mult decât de obicei. Verifică pe GitHub, la Actions.',1)
+  }catch(e){spune(e.message,1)}finally{b.disabled=false;b.textContent='Caută acum'}}
+async function porneste(){$('login').hidden=!!cfg;$('app').hidden=$('iesi').hidden=!cfg;
+  if(!cfg){const h=location.hostname;$('repo').value=(h.endsWith('.github.io')?h.slice(0,-10):'raresistode')+'/reduceri';return}
+  spune('Se încarcă...',0,1);try{await Promise.all([iaLista(),iaStare()]);mem.set(cfg);$('st').hidden=true;tab(lista.length?1:2);arata()}
+  catch(e){spune(e.message,1);if(e.s){cfg=null;if(e.s==401)mem.set(null);porneste()}}}
+$('fl').onsubmit=e=>{e.preventDefault();cfg={repo:$('repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),tok:$('tok').value.trim()};$('tok').value='';porneste()};
+$('iesi').onclick=()=>{if(confirm('Deconectezi pagina de pe acest dispozitiv?')){cfg=null;mem.set(null);porneste()}};
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('cauta').onclick=cauta;$('renunta').onclick=goleste;
+$('fp').onsubmit=e=>{e.preventDefault();const n=igiena($('nume').value).replace(/,/g,' ').replace(/^[-•\s]+/,'');if(!/[\p{L}\d]/u.test(n)||n.toLowerCase()=='exclude')return spune('Scrie numele produsului.',1);
+  const p={n,m:parti($('marci').value),f:parti($('fara').value),s:[...alese]};edit<0?lista.push(p):lista[edit]=p;goleste();salveaza()};
+$('fe').onsubmit=e=>{e.preventDefault();exclude=parti($('excl').value);document.activeElement.blur();salveaza()};
+cfg=mem.get();porneste();
+</script>
+</body>
+</html>
