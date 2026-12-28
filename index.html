@@ -5,203 +5,191 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1b2fd6">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#151a38" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Reducerile mele</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231b2fd6'/><circle cx='50' cy='50' r='32' fill='%23ffe03a'/><text x='50' y='64' font-size='40' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2314195a'>%</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%232338e0'/><path d='M30 72 70 28' stroke='%23ffdf3d' stroke-width='11' stroke-linecap='round'/><circle cx='34' cy='36' r='10' fill='%23ffdf3d'/><circle cx='66' cy='64' r='10' fill='%23ffdf3d'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap">
 <style>
-:root{--bg:#eef1fb;--card:#fff;--ink:#12174a;--mut:#5a608a;--line:#d6dbf2;--blu:#1b2fd6;--gal:#ffe03a;--ros:#e4263c;--act:#1b2fd6;--acti:#fff;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0f2b;--card:#171b43;--ink:#eef0ff;--mut:#a5abd6;--line:#2b3168;--act:#ffe03a;--acti:#14195a;color-scheme:dark}}
+:root{--bg:#f5f6fb;--card:#fff;--ink:#10163a;--mut:#5d6486;--line:#e1e4f0;--soft:#eceffa;--blu:#2338e0;--act:#2338e0;--acti:#fff;--gal:#ffdf3d;--ros:#dc2440;--da:#0a7048;--dab:#def5ea;--nu:#b3203a;--nub:#fde7ea;--um:0 1px 2px #10163a0d,0 6px 20px #10163a0d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1026;--card:#151a38;--ink:#eef0ff;--mut:#a3a9cc;--line:#283059;--soft:#1f264c;--act:#93a2ff;--acti:#0c1026;--da:#7be0b4;--dab:#143a30;--nu:#ff9cac;--nub:#431a2a;--um:none;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:8px 16px;background:var(--card)}
-button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}
-:focus-visible{outline:3px solid var(--ros);outline-offset:2px}
-.w{max-width:920px;margin:auto;padding:0 16px}
-header{background:var(--blu);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 22px}
-header .w{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:20px;font-weight:800;margin:0;letter-spacing:-.02em}
-#iesi{background:none;color:#fff;opacity:.85;padding:8px 0;font-size:14px}
-main{padding-bottom:120px!important}
-.erou{background:var(--blu);color:#fff;margin:0 -16px;padding:0 16px 26px;border-radius:0 0 28px 28px}
-.erou p{margin:0}#nr{font-size:76px;font-weight:800;line-height:.9;color:var(--gal);letter-spacing:-.05em}
-#nrt{font-size:21px;font-weight:700;line-height:1.15;margin-top:8px}
-.erou .jos{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}#cand{font-size:14px;opacity:.9}
-.gal{background:var(--gal);color:#14195a;font-weight:800}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-#filtre{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 0;padding:3px 16px;scrollbar-width:none}#filtre button{flex:none}
-[aria-pressed]{border:1.5px solid var(--line)}[aria-pressed=true]{background:var(--act);color:var(--acti);border-color:var(--act);font-weight:700}
-h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:30px 0 12px;overflow-wrap:anywhere}h2::first-letter{text-transform:uppercase}
-.cnt{color:var(--mut);font-weight:500}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-@media(prefers-reduced-motion:no-preference){.card,.top1{animation:in .35s both}@keyframes in{from{opacity:0;transform:translateY(10px)}}.cos{animation:h .9s infinite alternate ease-in-out}@keyframes h{to{transform:translateX(14px) rotate(-6deg)}}}
-.poza{position:relative;height:136px;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.poza img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}.poza .emo{font-size:54px}
-.red{position:absolute;right:8px;top:8px;background:var(--ros);color:#fff;font-weight:800;font-size:17px;border-radius:10px;padding:3px 8px;transform:rotate(4deg)}
-.txt{padding:10px 12px 10px;display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
-.mg{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;color:#fff;background:#c8102e}.mg.lidl{background:#0050aa}.mg.auchan{background:#00713d}
-.nume{color:inherit;text-decoration:none;font-size:15px;line-height:1.25;margin:7px 0 8px;overflow-wrap:anywhere}a.nume:hover{text-decoration:underline}
-.pret{margin-top:auto;background:var(--gal);color:#14195a;border-radius:8px;padding:3px 9px 4px;display:flex;align-items:flex-start;line-height:1;font-variant-numeric:tabular-nums}
-.pret b{font-size:29px;font-weight:800;letter-spacing:-.03em}.pret sup{font-size:14px;font-weight:800;margin:2px 4px 0 2px;line-height:1}.pret small{font-size:12px;align-self:flex-end;margin-bottom:3px}.pret s{font-size:13px;align-self:flex-end;margin:0 0 3px 8px}
-.mare b{font-size:46px}.mare sup{font-size:20px}
-.mut{color:var(--mut);font-size:13px;margin-top:6px}
-.mic{background:none;color:var(--mut);font-size:13px;padding:0;margin-bottom:-8px;text-decoration:underline;text-underline-offset:3px}
-.top1{margin-top:18px;background:var(--card);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:42% 1fr;border:3px solid var(--gal)}
-.top1 .poza{height:auto;min-height:190px;border:0}.top1 .red{font-size:26px;padding:4px 11px;right:auto;left:10px;top:12px;transform:rotate(-6deg)}.top1 .nume{font-size:18px;font-weight:700}.top1 .txt{padding:16px;gap:4px;justify-content:center}.top1 .pret{margin:0 0 8px}.et{font-size:13px;color:var(--mut)}
-.toate{width:100%;margin-top:12px;font-weight:700}
-.nota{background:var(--gal);color:#14195a;border-radius:14px;padding:10px 14px;font-size:14px}.gol{text-align:center;color:var(--mut);padding:50px 20px}
-form{background:var(--card);border-radius:22px;padding:18px;margin-top:18px}
-label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}form>label:first-child{margin-top:0}
-input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 14px}#nume{font-size:19px;min-height:58px}
-summary{cursor:pointer;padding:14px 0 4px;font-weight:700;font-size:15px}
-.prim{background:var(--act);color:var(--acti);font-weight:800;padding:8px 24px}.sec{background:var(--bg)}
-#lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
-#lista li{background:var(--card);border-radius:16px;display:flex;align-items:center}.prod{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 4px 10px 14px;background:none}.prod .emo{font-size:28px}.grow{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}.grow .mut{margin:0}
-.x{background:none;color:var(--mut);min-width:48px;padding:0}
-#nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;z-index:2}
-#nav button{flex:1;max-width:200px;background:none;color:var(--mut);font-weight:700;font-size:15px;min-height:50px;padding:4px}#nav [aria-selected=true]{background:var(--act);color:var(--acti)}#nav i{font-style:normal;opacity:.8}
-#load{background:var(--card);border-radius:20px;padding:16px 18px;margin-top:18px;display:flex;gap:26px;align-items:center}.cos{font-size:34px}#load p{margin:0}
-#st{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));margin:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:10px 16px;min-height:48px;border-radius:14px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#st button{background:none;color:inherit;font-weight:800;text-decoration:underline;padding:0;flex:none}#st.bad{background:var(--ros);color:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px;padding:8px 16px}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+p{margin:0}.mut{color:var(--mut);font-size:14px}.w{max-width:1080px;margin:auto;padding:0 16px}
+h1{font-size:30px;line-height:1.12;font-weight:750;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:34px 0 14px;display:flex;align-items:center;gap:10px}h2 .cnt{color:var(--mut);font-weight:500}
+.prim{background:var(--act);color:var(--acti);font-weight:650}.sec{background:var(--soft);font-weight:600}
+#top{background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:3}
+#top .w{height:60px;display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;border-radius:9px;background:var(--blu);flex:none}
+.brand{font-weight:700;letter-spacing:-.02em;margin-right:auto}
+nav{display:flex;gap:4px}nav button{color:var(--mut);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-selected=true]{color:var(--act);background:var(--soft)}nav i{font-style:normal;font-size:13px}
+main{padding-top:26px!important;padding-bottom:60px!important}
+.cap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.cap .mut{margin-top:6px}
+#load{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.bara{height:4px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:10px}.bara b{display:block;height:100%;width:35%;background:var(--act);border-radius:4px}
+.top1{margin-top:22px;background:var(--blu);color:#fff;border-radius:24px;display:grid;grid-template-columns:128px 1fr;gap:16px;padding:14px;align-items:center}
+.top1 .poza{border-radius:16px;height:150px}.top1 .et{font-size:14px;opacity:.85}.top1 .nume{display:block;font-size:18px;font-weight:650;margin:3px 0 10px;color:#fff}.top1 .loc{color:#fff;margin-top:8px}
+.der{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px}.der button{flex:none}
+#filtre{margin-top:18px}.pil{border:1px solid var(--line);background:var(--card);font-weight:550;font-size:15px;white-space:nowrap}.pil[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--um);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.poza{position:relative;height:140px;background:#fff;display:grid;place-items:center;overflow:hidden}.poza img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}.poza .emo{font-size:52px}
+.red{position:absolute;left:10px;top:10px;background:var(--ros);color:#fff;font-weight:750;font-size:15px;border-radius:8px;padding:3px 8px}
+.pct{position:absolute;right:4px;top:4px;color:#454c70;min-width:44px;padding:0;font-size:22px;line-height:1}
+.txt{padding:12px 12px 14px;display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;border-top:1px solid var(--line)}
+.loc{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;font-weight:550}.loc::before{content:"";width:8px;height:8px;border-radius:50%;background:#e10915}.loc.lidl::before{background:#0a6be0}.loc.auchan::before{background:#12a05c}.top1 .loc::before{outline:2px solid #fff}
+.nume{color:inherit;text-decoration:none;font-size:15px;line-height:1.3;margin:5px 0 10px;overflow-wrap:anywhere}a.nume:hover{text-decoration:underline}
+.pret{margin-top:auto;display:inline-flex;align-items:flex-start;background:var(--gal);color:#10163a;border-radius:8px;padding:4px 9px;line-height:1;font-variant-numeric:tabular-nums}
+.pret b{font-size:26px;font-weight:800;letter-spacing:-.03em}.pret sup{font-size:13px;font-weight:800;margin:1px 4px 0 2px;line-height:1}.pret small{font-size:12px;align-self:flex-end;margin-bottom:2px}.pret s{font-size:13px;align-self:flex-end;margin:0 0 2px 8px}
+.card .mut{font-size:13px;margin-top:8px}.lat{width:100%;margin-top:12px}
+.nota{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:16px}.gol{text-align:center;color:var(--mut);padding:56px 20px}
+.adauga{display:flex;gap:8px;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--um)}
+input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px}.adauga input{border:0;font-size:18px;min-width:0}
+.sug{margin-top:12px}
+#lista{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.prod{width:100%;height:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--um);padding:14px;display:flex;gap:14px;align-items:center}.prod:hover{border-color:var(--act)}
+.prod .emo{font-size:26px;width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.prod strong{font-weight:650;display:block}.prod .grow span{display:block;font-size:14px;color:var(--mut)}
+.nr{background:var(--gal);color:#10163a;font-weight:750;font-size:14px;border-radius:8px;padding:2px 9px;flex:none}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}.set h3{margin:0 0 2px;font-size:16px}.set form{display:flex;gap:8px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:22px;font-size:15px;font-weight:550;padding:6px 14px;display:inline-flex;gap:7px;align-items:center;overflow-wrap:anywhere;text-align:left}
+.chip.da{background:var(--dab);color:var(--da);border-color:var(--da)}.chip.nu{background:var(--nub);color:var(--nu);border-color:var(--nu);text-decoration:line-through}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88dvh;border-radius:24px;margin:auto;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#080c2299}
+.dh{position:sticky;top:0;background:var(--card);padding:16px 8px 12px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);z-index:1}.dh .emo{font-size:28px}.dh h2{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}.db{padding:4px 20px calc(20px + env(safe-area-inset-bottom))}
+.mag{padding:16px 0;border-bottom:1px solid var(--line)}.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;font-weight:650;font-size:17px;text-align:left}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none}.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;left:3px;top:3px;box-shadow:0 1px 3px #0004}[aria-checked=true] .sw{background:var(--da)}[aria-checked=true] .sw::after{left:23px}
+.mag form{display:flex;gap:8px;margin-top:10px}.leg{padding-top:14px}.sterge{color:var(--nu);font-weight:600;margin-top:14px;padding-left:0}
+.opt{display:block;width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--line);padding:14px 0;font-weight:600}.opt span{display:block;font-weight:400}
+#login{max-width:460px;margin:auto}#login form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:20px;box-shadow:var(--um)}label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+#st{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;max-width:480px;background:#10163a;color:#fff;padding:8px 16px;min-height:50px;border-radius:14px;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #39427a}#st button{color:var(--gal);font-weight:700;padding:0;flex:none}#st.bad{background:#a3182f}
+@media(max-width:720px){nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:3}nav button{flex:1;flex-direction:column;gap:2px;font-size:13px;padding:5px;justify-content:center}main{padding-bottom:120px!important}#st{bottom:calc(84px + env(safe-area-inset-bottom))}
+dialog{margin:auto 0 0;max-width:none;border-radius:24px 24px 0 0}.cap .prim{width:100%}}
+@media(min-width:721px){.top1{grid-template-columns:220px 1fr;padding:18px;gap:26px}.top1 .poza{height:190px}.top1 .nume{font-size:24px}.top1 .pret b{font-size:40px}h1{font-size:38px}.grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:16px}.poza{height:170px}.der{flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.sw,.sw::after,.chip,.prod{transition:.18s}dialog[open]{animation:sus .22s ease-out}@keyframes sus{from{transform:translateY(36px);opacity:.3}}.bara b{animation:b 1.5s infinite ease-in-out}@keyframes b{from{transform:translateX(-110%)}to{transform:translateX(300%)}}}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Reducerile mele</h1><button id="iesi" hidden>Deconectează</button></div></header>
-<main class="w">
-<section id="login" hidden>
-<form id="fl">
-<p style="margin-top:0">Conectează pagina la proiectul tău de pe GitHub. O faci o singură dată pe fiecare dispozitiv.</p>
-<label for="repo">Proiectul</label><input id="repo" autocapitalize="off" spellcheck="false" required>
-<label for="tok">Cheia de acces GitHub</label><input id="tok" type="password" autocomplete="off" required>
-<p class="mut">Rămâne doar în browserul acesta și e trimisă doar către GitHub.</p>
-<button class="prim">Conectează</button>
-</form>
-</section>
-<section id="app" hidden>
-<div id="p1" role="tabpanel" aria-labelledby="t1">
-<div class="erou"><p id="nr"></p><p id="nrt"></p><div class="jos"><span id="cand"></span><button id="cauta" class="gal">Caută acum</button></div></div>
-<div id="load" role="status" hidden><span class="cos" aria-hidden="true">🛒</span><div><p id="lt"></p><p class="mut">Durează câteva minute</p></div></div>
-<div id="filtre"></div><div id="oferte"></div>
-</div>
-<div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-<form id="fp">
-<label for="nume">Ce vrei să urmăresc?</label><input id="nume" placeholder="ton în suc propriu" maxlength="80" required>
-<p class="mut">Scrie cum îți vine, AI-ul se prinde și dacă greșești.</p>
-<details id="mai"><summary>Mărci, magazine, excluderi</summary>
-<label for="marci">Doar mărcile</label><input id="marci" placeholder="Agricola, Fragedo">
-<label for="fara">Fără</label><input id="fara" placeholder="afumat">
-<label id="lm">Doar din magazinele</label><div id="mag" class="row" role="group" aria-labelledby="lm"></div></details>
-<div class="row" style="margin-top:14px"><button class="prim" id="add">Adaugă</button><button type="button" id="renunta" class="sec" hidden>Renunță</button></div>
-</form>
-<h2 id="cate"></h2><ul id="lista"></ul>
-<form id="fe"><label for="excl">Nu vreau niciodată</label><input id="excl" placeholder="biscuiti, croissant">
-<button class="sec" style="margin-top:12px">Salvează</button></form>
-</div>
-<div id="p3" role="tabpanel" aria-labelledby="t3" hidden>
-<h2>Ascunse</h2><p>Ce a scos AI-ul sau ai ascuns tu. Dacă a greșit, adu produsul înapoi.</p>
-<ul id="asc" class="grid"></ul><p id="ascg" class="gol">Nimic ascuns momentan.</p>
-</div>
-</section>
-</main>
+<header id="top"><div class="w"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 72 70 28" stroke="#ffdf3d" stroke-width="11" stroke-linecap="round"/><circle cx="34" cy="36" r="10" fill="#ffdf3d"/><circle cx="66" cy="64" r="10" fill="#ffdf3d"/></svg><span class="brand">Reducerile mele</span>
 <nav id="nav" role="tablist" hidden>
-<button role="tab" id="t1" aria-controls="p1">Reduceri</button><button role="tab" id="t2" aria-controls="p2">Lista mea</button><button role="tab" id="t3" aria-controls="p3">Ascunse <i></i></button>
-</nav>
+<button role="tab" id="t1" aria-controls="p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg>Reduceri</button>
+<button role="tab" id="t2" aria-controls="p2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Lista mea</button>
+<button role="tab" id="t3" aria-controls="p3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10 6a9 9 0 0 1 11 6 13 13 0 0 1-2.500 3.500M6 7.500A13 13 0 0 0 3 12a9 9 0 0 0 12 5.500"/></svg><span>Ascunse <i></i></span></button>
+</nav></div></header>
+<main class="w">
+<section id="login" hidden><h1>Bine ai venit</h1><p class="mut" style="margin-top:8px">Conectează aplicația o singură dată pe acest dispozitiv.</p>
+<form id="fl"><label for="tok" style="margin-top:0">Cheia de acces GitHub</label><input id="tok" type="password" autocomplete="off" required>
+<label for="repo">Proiectul</label><input id="repo" autocapitalize="off" spellcheck="false" required>
+<p class="mut" style="margin:12px 0">Cheia rămâne în browserul acesta și e trimisă doar către GitHub.</p><button class="prim lat">Conectează</button></form></section>
+<section id="app" hidden>
+<div id="p1" role="tabpanel" aria-labelledby="t1"><div class="cap"><div><h1 id="titlu"></h1><p id="cand" class="mut"></p></div><button id="cauta" class="prim">Caută acum</button></div>
+<div id="load" role="status" hidden><strong id="lt"></strong><p class="mut">Durează câteva minute. Poți închide pagina, căutarea continuă.</p><div class="bara"><b></b></div></div>
+<div id="note"></div><div id="erou"></div><div id="filtre" class="der" role="group" aria-label="Magazin"></div><div id="cat" class="der" role="group" aria-label="Produs"></div><div id="oferte"></div></div>
+<div id="p2" role="tabpanel" aria-labelledby="t2" hidden><h1>Ce cumperi de obicei?</h1>
+<form id="fp" class="adauga"><input id="nume" aria-label="Produs nou" placeholder="de ex. paste" maxlength="80" autocomplete="off" required><button class="prim">Adaugă</button></form>
+<div id="sug" class="der sug"></div><div id="nec"></div><h2 id="cate"></h2><ul id="lista"></ul>
+<h2>Preferințe generale</h2>
+<div class="set"><h3>Mărci blocate peste tot</h3><p class="mut">Nu apar la niciun produs, în niciun magazin.</p><div id="bl" class="chips"></div><form id="fb"><input id="blin" aria-label="Marcă de blocat" placeholder="Adaugă o marcă"><button class="sec">Blochează</button></form></div>
+<div class="set"><h3>Nu-mi arăta niciodată</h3><p class="mut">Reducerile care au aceste cuvinte în nume dispar.</p><div id="ex" class="chips"></div><form id="fe"><input id="exin" aria-label="Cuvânt de exclus" placeholder="de ex. croissant"><button class="sec">Adaugă</button></form></div>
+<button id="iesi" class="sterge">Deconectează acest dispozitiv</button></div>
+<div id="p3" role="tabpanel" aria-labelledby="t3" hidden><h1>Ascunse</h1><p class="mut" style="margin:8px 0 22px">Produse care nu păreau ce cauți. Dacă filtrul a greșit, adu-le înapoi.</p><ul id="asc" class="grid"></ul><p id="ascg" class="gol">Nimic ascuns momentan.</p></div>
+</section></main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><span class="emo" id="de" aria-hidden="true"></span><h2 id="dt"></h2><button id="dx" class="sec" style="margin-right:12px">Gata</button></div><div class="db" id="db"></div></dialog>
 <div id="st" role="status" hidden></div>
 <script>
-const $=i=>document.getElementById(i),M=['Kaufland','Lidl','Auchan'],FRAZE=['Răsfoiesc catalogul Kaufland...','Trec pe la Lidl...','Caut fiecare produs la Auchan...','AI-ul alege ce ți se potrivește...'];
-let cfg=null,lista=[],exclude=[],shaL,stare=null,filtru='',cor={arata:{},ascunde:{}},shaC,edit=-1,alese=new Set(),coada=Promise.resolve(),tst;
+const $=i=>document.getElementById(i),M=['Kaufland','Lidl','Auchan'],FRAZE=['Răsfoiesc ofertele Kaufland...','Trec pe la Lidl...','Caut fiecare produs la Auchan...','Aleg ce ți se potrivește...'],SUG=[['🍝','paste'],['🥛','lapte'],['🥚','ouă'],['🍚','orez'],['☕','cafea'],['🧀','cașcaval'],['🍗','piept de pui'],['🥩','carne tocată'],['🧈','unt'],['🍶','iaurt'],['🧻','hârtie igienică'],['🧺','detergent rufe']];
+let cfg=null,L=null,sha={},stare=null,cor={arata:{},ascunde:{}},fm='',fp='',coada=Promise.resolve(),tst,tsv,murdar=false,cautand=false;
 const mem={get(){try{return JSON.parse(localStorage.getItem('reduceri'))}catch{return null}},set(v){try{v?localStorage.setItem('reduceri',JSON.stringify(v)):localStorage.removeItem('reduceri')}catch{}}};
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function spune(t,bad,stai,undo){clearTimeout(tst);$('st').replaceChildren(el('span','',t));if(undo){const b=el('button','',  'Anulează');b.onclick=()=>{$('st').hidden=true;undo()};$('st').append(b)}$('st').className=bad?'bad':'';$('st').hidden=false;if(!stai)tst=setTimeout(()=>$('st').hidden=true,bad?8000:undo?6000:3000)}
-async function gh(cale,opt={}){
-  let r;try{r=await fetch('https://api.github.com/repos/'+cfg.repo+cale,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.tok}})}
-  catch{throw Object.assign(Error('Nu mă pot conecta la GitHub. Verifică internetul.'),{s:0})}
-  if(!r.ok)throw Object.assign(Error({401:'Cheia de acces nu e bună sau a expirat.',403:'Cheia de acces nu are permisiunile necesare.',404:'Nu găsesc proiectul sau fișierul. Verifică numele și cheia.',409:'Lista s-a schimbat între timp.'}[r.status]||'GitHub a răspuns cu eroarea '+r.status+'.'),{s:r.status});
-  return r.status==204?null:r.json().catch(()=>null)}
-const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-const enc=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
-const buc=t=>t.split(',').map(x=>x.trim()).filter(Boolean);
-const igiena=t=>t.replace(/[#:@\n]/g,' ').replace(/\s+/g,' ').trim();
-const parti=t=>buc(igiena(t)).map(x=>x.replace(/^[-•\s]+/,'')).filter(Boolean);
-function citeste(t){lista=[];exclude=[];
-  for(let l of t.replace(/^\ufeff/,'').split('\n')){l=l.split('#')[0].trim().replace(/^[-•\s]+/,'');if(!l)continue;
-    const i=l.indexOf(':'),n=(i<0?l:l.slice(0,i)).trim(),b=i<0?[]:buc(l.slice(i+1));if(!n)continue;
-    if(n.toLowerCase()=='exclude'){exclude.push(...b.map(x=>x.replace(/^-\s*/,'')));continue}
-    lista.push({n,m:b.filter(x=>!/^[-@]/.test(x)),f:b.filter(x=>x[0]=='-').map(x=>x.slice(1).trim()),s:b.filter(x=>x[0]=='@').map(x=>x.slice(1).trim().toLowerCase())})}}
-const scrie=()=>'# Lista se modifică din pagina web. Poți edita și aici: produs: Marcă, -exclus, @magazin\n\n'+lista.map(p=>p.n+': '+[...p.m,...p.f.map(x=>'-'+x),...p.s.map(x=>'@'+x)].join(', ')).join('\n')+(exclude.length?'\n\nexclude: '+exclude.join(', '):'')+'\n';
-async function iaLista(){const r=await gh('/contents/lista.txt');shaL=r.sha;citeste(dec(r.content))}
-async function iaStare(){try{stare=JSON.parse(dec((await gh('/contents/stare.json')).content))}catch(e){if(e.s!=404)throw e;stare=null}}
-async function iaCor(){try{const r=await gh('/contents/corectii.json');shaC=r.sha;cor={arata:{},ascunde:{},...JSON.parse(dec(r.content))}}catch(e){if(e.s!=404)throw e}}
-function corecteaza(n,ce,mesaj){const inainte=JSON.stringify(cor);delete cor.arata[n];delete cor.ascunde[n];if(ce)cor[ce][n]=1;oferte();scrieCor();spune(mesaj,0,0,()=>{cor=JSON.parse(inainte);oferte();scrieCor()})}
-function scrieCor(){const t=JSON.stringify(cor,null,1);coada=coada.then(async()=>{const pune=()=>gh('/contents/corectii.json',{method:'PUT',body:JSON.stringify({message:'Corectez filtrul',content:enc(t),...(shaC?{sha:shaC}:{})})});
-    let r;try{r=await pune()}catch(e){if(e.s!=409&&e.s!=422)throw e;shaC=(await gh('/contents/corectii.json')).sha;r=await pune()}shaC=r.content.sha}).catch(e=>spune('Nu s-a salvat. '+e.message,1))}
-function salveaza(gata,undo){const t=scrie();arata();spune(gata,0,0,undo);
-  coada=coada.then(async()=>{const pune=()=>gh('/contents/lista.txt',{method:'PUT',body:JSON.stringify({message:'Actualizez lista',content:enc(t),sha:shaL})});
-    let r;try{r=await pune()}catch(e){if(e.s!=409)throw e;shaL=(await gh('/contents/lista.txt')).sha;r=await pune()}
-    shaL=r.content.sha}).catch(async e=>{spune('Nu s-a salvat. '+e.message,1);try{await iaLista();arata()}catch{}})}
-const emo=n=>(stare&&stare.emoji&&stare.emoji[n])||'🛒';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},but=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b},emoS=x=>{const e=el('span','emo',x);e.setAttribute('aria-hidden','true');return e};
+function spune(t,o={}){clearTimeout(tst);const s=$('st');s.replaceChildren(el('span','',t));if(o.f)s.append(but('',o.b||'Anulează',()=>{s.hidden=true;o.f()}));s.className=o.bad?'bad':'';s.hidden=false;($('dlg').open?$('dlg'):document.body).append(s);if(!o.stai)tst=setTimeout(()=>s.hidden=true,o.bad?8000:o.f?6000:3000)}
+async function gh(cale,opt={}){let r;try{r=await fetch('https://api.github.com/repos/'+cfg.repo+cale,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.tok}})}catch{throw Object.assign(Error('Nu mă pot conecta. Verifică internetul.'),{s:0})}
+  if(!r.ok)throw Object.assign(Error({401:'Cheia de acces nu e bună sau a expirat.',403:'Cheia de acces nu are permisiunile necesare.',404:'Nu găsesc proiectul. Verifică numele și cheia.'}[r.status]||'GitHub a răspuns cu eroarea '+r.status+'.'),{s:r.status});return r.status==204?null:r.json().catch(()=>null)}
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0))),enc=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s)};
+async function ia(f){try{const r=await gh('/contents/'+f);sha[f]=r.sha;return dec(r.content)}catch(e){if(e.s!=404)throw e;return null}}
+function pune(f,t,m){coada=coada.then(async()=>{const p=()=>gh('/contents/'+f,{method:'PUT',body:JSON.stringify({message:m,content:enc(t),...(sha[f]?{sha:sha[f]}:{})})});let r;try{r=await p()}catch(e){if(e.s!=409&&e.s!=422)throw e;sha[f]=(await gh('/contents/'+f)).sha;r=await p()}sha[f]=r.content.sha}).catch(e=>spune('Nu s-a salvat. '+e.message,{bad:1}));return coada}
+/* aceleași reguli ca în reduceri.py */
+const IGN=new Set(['de','cu','la','si','din','orice','marca']),cuv=t=>(t||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[a-z0-9]+/g)||[],chei=t=>cuv(t).filter(c=>!IGN.has(c));
+const contine=(c,t)=>{const v=chei(c),g=cuv(t);return v.length>0&&v.every(a=>g.some(b=>b==a||(a.length>4&&b.startsWith(a))))};
+const eMarca=(l,m,n)=>l.some(x=>{const a=chei(x).join(' ');return(a&&a==chei(m).join(' '))||contine(x,n)});
+const mg=(p,m)=>p.mag[m]||(p.mag[m]={on:true,da:[],nu:[]});
+const vrea=(p,x)=>{const c=mg(p,x.magazin);return c.on&&!eMarca([...c.nu,...L.blocate],x.marca,x.nume)&&(!c.da.length||eMarca(c.da,x.marca,x.nume))};
+const pr=n=>L.produse.find(p=>p.n==n),info=n=>(stare&&stare.ai_nume&&stare.ai_nume[n])||{},titlu=n=>info(n).titlu||n[0].toUpperCase()+n.slice(1),emo=n=>info(n).emoji||(SUG.find(s=>s[1]==n)||['🛒'])[0];
+function dinText(t){const r={},ex=[];for(let l of t.replace(/^\ufeff/,'').split('\n')){l=l.split('#')[0].trim().replace(/^[-•\s]+/,'');const i=l.indexOf(':'),n=(i<0?l:l.slice(0,i)).trim().toLowerCase(),b=i<0?[]:l.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean);if(n=='exclude')ex.push(...b.map(x=>x.replace(/^-\s*/,'')));else if(cuv(n).length)(r[n]=r[n]||[]).push([b.filter(x=>!/^[-@]/.test(x)),b.filter(x=>x[0]=='-').map(x=>x.slice(1).trim()),b.filter(x=>x[0]=='@').map(x=>x.slice(1).trim().toLowerCase())])}
+  return{produse:Object.entries(r).map(([n,l])=>{const mag={};for(const m of M){let a=l.filter(x=>x[2].includes(m.toLowerCase()));if(!a.length)a=l.filter(x=>!x[2].length);mag[m]={on:a.length>0,da:a.some(x=>!x[0].length)?[]:[...new Set(a.flatMap(x=>x[0]))],nu:[]}}return{n,fara:[...new Set(l.flatMap(x=>x[1]))],mag}}),blocate:[],exclude:ex}}
+async function incarca(){const[a,b,c]=await Promise.all([ia('lista.json'),ia('stare.json'),ia('corectii.json')]);stare=b?JSON.parse(b):null;cor={arata:{},ascunde:{},...(c?JSON.parse(c):{})};
+  if(a)L={produse:[],blocate:[],exclude:[],...JSON.parse(a)};else{const v=await ia('lista.txt');if(v==null)await gh('');L=dinText(v||'');pune('lista.json',JSON.stringify(L,null,1),'Trec lista la formatul nou')}}
+const scrie=()=>{clearTimeout(tsv);if(murdar){murdar=false;pune('lista.json',JSON.stringify(L,null,1),'Actualizez lista')}};
+function schimba(f,mesaj){const v=JSON.stringify(L);f();murdar=true;clearTimeout(tsv);tsv=setTimeout(scrie,900);arata();if(mesaj)spune(mesaj,{f:()=>{L=JSON.parse(v);murdar=true;scrie();arata()}})}
+function corecteaza(n,ce,mesaj){const v=JSON.stringify(cor),s=()=>pune('corectii.json',JSON.stringify(cor,null,1),'Corectez filtrul');delete cor.arata[n];delete cor.ascunde[n];cor[ce][n]=1;arata();s();spune(mesaj,{f:()=>{cor=JSON.parse(v);arata();s()}})}
+function valide(){const azi=new Date().toLocaleDateString('sv'),da=[],nu=[],ex=x=>L.exclude.some(e=>contine(e,x.nume));
+  const pas=(l,asc)=>{for(const x of l||[]){if((x.expira&&x.expira<azi)||ex(x))continue;const ps=x.produse.map(pr).filter(p=>p&&vrea(p,x));if(!ps.length)continue;const h=asc?!cor.arata[x.nume]:cor.ascunde[x.nume];(h?nu:da).push({...x,p:ps[0].n,ps:ps.map(p=>p.n)})}};
+  if(stare){pas(stare.oferte,0);pas(stare.ascunse,1)}da.sort((a,b)=>(b.procent||0)-(a.procent||0));return{da,nu}}
+const nr=(n,u,m)=>n==1?'1 '+u:n+(n%100>19||(n&&n%100==0)?' de ':' ')+m;
+function pret(x){const p=el('div','pret'),[l,b]=String(x.pret).split(',');p.setAttribute('role','img');p.setAttribute('aria-label',x.pret+' lei'+(x.vechi?', înainte '+x.vechi+' lei':''));p.append(el('b','',l));if(b)p.append(el('sup','',b));p.append(el('small','','lei'));if(x.vechi)p.append(el('s','',x.vechi));return p}
+function poza(x){const w=el('div','poza'),e=emoS(emo(x.p));w.append(e);if(/^https:\/\//.test(x.img||'')){const i=el('img');i.loading='lazy';i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>e.remove();i.onerror=()=>i.remove();i.src=x.img;w.append(i)}if(x.procent)w.append(el('span','red','-'+x.procent+'%'));return w}
+function leg(x){const u=/^https:\/\//.test(x.link||''),n=el(u?'a':'div','nume',x.nume);if(u){n.href=x.link;n.target='_blank';n.rel='noopener noreferrer'}return n}
+function card(x,asc){const c=el('li','card'),t=el('div','txt');c.append(poza(x));t.append(el('span','loc '+x.magazin.toLowerCase(),x.magazin),leg(x),pret(x));
+  const d=[x.card&&'Doar cu '+x.card,x.valabil&&'până pe '+x.valabil.split('-').pop().trim().replace(/\.$/,'')].filter(Boolean).join(', ');if(d)t.append(el('div','mut',d[0].toUpperCase()+d.slice(1)));
+  if(asc)t.append(but('sec lat','Adu înapoi',()=>corecteaza(x.nume,'arata','Îl vezi iar la reduceri')));else{const b=but('pct','⋯',()=>optiuni(x));b.setAttribute('aria-label','Opțiuni pentru '+x.nume);c.append(b)}c.append(t);return c}
+function pil(txt,on,f){const b=but('pil',txt,f);b.setAttribute('aria-pressed',on);return b}
 function arata(){
-  $('cate').textContent=lista.length==1?'1 produs urmărit':lista.length+(lista.length%100>19||(lista.length&&lista.length%100==0)?' de':'')+' produse urmărite';
-  $('lista').replaceChildren(...lista.map((p,i)=>{const li=el('li'),b=el('button','prod'),g=el('span','grow'),e=el('span','emo',emo(p.n));e.setAttribute('aria-hidden','true');
-    g.append(el('strong','',p.n));const d=[p.m.join(', '),p.s.length&&'doar '+p.s.map(x=>M.find(m=>m.toLowerCase()==x)||x).join(', '),p.f.length&&'fără '+p.f.join(', ')].filter(Boolean).join(' · ');
-    if(d)g.append(el('span','mut',d));b.append(e,g);b.setAttribute('aria-label','Editează '+p.n);
-    b.onclick=()=>{edit=i;$('nume').value=p.n;$('marci').value=p.m.join(', ');$('fara').value=p.f.join(', ');alese=new Set(p.s);$('mai').open=!!(p.m.length||p.f.length||p.s.length);forma();scrollTo({top:0,behavior:'smooth'});$('nume').focus({preventScroll:true})};
-    const x=el('button','x','✕');x.setAttribute('aria-label','Șterge '+p.n);
-    x.onclick=()=>{const v=lista.slice();lista.splice(i,1);goleste();salveaza('Am șters „'+p.n+'”',()=>{lista=v;salveaza('L-am pus la loc')})};
-    li.append(b,x);return li}));
-  if(document.activeElement!=$('excl'))$('excl').value=exclude.join(', ');forma();oferte()}
-function forma(){$('add').textContent=edit<0?'Adaugă':'Salvează';$('renunta').hidden=edit<0;
-  $('mag').replaceChildren(...M.map(m=>{const k=m.toLowerCase(),b=el('button','',m);b.type='button';b.setAttribute('aria-pressed',alese.has(k));b.onclick=()=>{alese.has(k)?alese.delete(k):alese.add(k);b.setAttribute('aria-pressed',alese.has(k))};return b}))}
-function goleste(){edit=-1;alese=new Set();$('fp').reset();$('mai').open=false;forma()}
-const valide=()=>{const nume=new Set(lista.map(p=>p.n)),azi=new Date().toLocaleDateString('sv'),ok=x=>x.produse.some(p=>nume.has(p))&&(!x.expira||x.expira>=azi);
-  const a=((stare&&stare.oferte)||[]).filter(ok),h=((stare&&stare.ascunse)||[]).filter(ok);
-  return{da:[...a.filter(x=>!cor.ascunde[x.nume]),...h.filter(x=>cor.arata[x.nume])].sort((p,q)=>(q.procent||0)-(p.procent||0)),nu:[...a.filter(x=>cor.ascunde[x.nume]),...h.filter(x=>!cor.arata[x.nume])],nume}};
-function pret(x,c){const p=el('div','pret '+(c||'')),[l,b]=String(x.pret).split(',');p.setAttribute('aria-label',x.pret+' lei');p.append(el('b','',l));if(b)p.append(el('sup','',b));p.append(el('small','','lei'));if(x.vechi)p.append(el('s','',x.vechi));return p}
-function poza(x){const w=el('div','poza'),e=el('span','emo',emo(x.produse[0]));e.setAttribute('aria-hidden','true');w.append(e);
-  if(/^https:\/\//.test(x.img||'')){const i=el('img');i.loading='lazy';i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>e.remove();i.onerror=()=>i.remove();i.src=x.img;w.append(i)}
-  if(x.procent)w.append(el('span','red','-'+x.procent+'%'));return w}
-function card(x,ascuns){const c=el('li','card'),url=/^https:\/\//.test(x.link||'')?x.link:'',t=el('div','txt');
-  c.append(poza(x));t.append(el('span','mg '+x.magazin.toLowerCase(),x.magazin));
-  const n=el(url?'a':'div','nume',x.nume);if(url){n.href=url;n.target='_blank';n.rel='noopener noreferrer'}t.append(n,pret(x));
-  const d=[x.card&&'cu '+x.card,x.valabil&&'până '+x.valabil.split('-').pop().trim().replace(/\.$/,'')].filter(Boolean).join(' · ');if(d)t.append(el('div','mut',d));
-  const b=el('button','mic',ascuns?'Adu înapoi':'Nu e ce caut');b.setAttribute('aria-label',b.textContent+': '+x.nume);
-  b.onclick=()=>ascuns?corecteaza(x.nume,'arata','Îl vezi iar la reduceri'):corecteaza(x.nume,'ascunde','Ascuns. AI-ul ține minte.');t.append(b);c.append(t);return c}
-function oferte(){
-  const {da,nu,nume}=valide(),z=$('oferte'),v=da.filter(x=>!filtru||x.magazin==filtru);
-  $('nr').textContent=da.length;$('nrt').textContent=(da.length==1?'reducere':(da.length%100>19||(da.length&&da.length%100==0)?'de ':'')+'reduceri')+' la produsele tale';
-  $('cand').textContent=stare&&stare.actualizat?'Verificat '+new Date(stare.actualizat).toLocaleString('ro',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Încă neverificat';
-  $('filtre').replaceChildren(...['',...M].map(m=>{const b=el('button','',(m||'Toate')+' '+da.filter(x=>!m||x.magazin==m).length);b.setAttribute('aria-pressed',filtru==m);b.onclick=()=>{filtru=m;oferte()};return b}));
-  z.replaceChildren();const nota=[];if(stare&&(stare.cazute||[]).length)nota.push('Ultima dată nu s-au putut citi: '+stare.cazute.join(', ')+'.');
-  if(stare&&stare.ai_eroare)nota.push('AI-ul nu a răspuns ('+stare.ai_eroare+'), așa că am folosit filtrul simplu.');if(nota.length)z.append(el('p','nota',nota.join(' ')));
-  const top=v[0];
-  if(top&&top.procent&&v.length>3){const h=el('div','top1'),t=el('div','txt');t.append(el('span','et','Cea mai mare reducere'),el('div','nume',top.nume),pret(top,'mare'),el('span','mg '+top.magazin.toLowerCase(),top.magazin));h.append(poza(top),t);z.append(h)}
-  const dupa=[...nume].map(n=>[n,v.filter(x=>x.produse.find(p=>nume.has(p))==n)]).filter(g=>g[1].length).sort((a,b)=>(b[1][0].procent||0)-(a[1][0].procent||0));
-  for(const [n,a] of dupa){const h=el('h2'),e=el('span','emo',emo(n));e.setAttribute('aria-hidden','true');h.append(e,' '+n+' ',el('span','cnt',a.length));const u=el('ul','grid');
-    u.append(...a.slice(0,6).map(x=>card(x)));z.append(h,u);
-    if(a.length>6){const b=el('button','toate','Vezi toate cele '+a.length);b.onclick=()=>{u.append(...a.slice(6).map(x=>card(x)));b.remove()};z.append(b)}}
-  if(!v.length)z.append(el('p','gol',stare&&stare.actualizat?'Nicio reducere aici acum. Verific singur în fiecare zi la prânz.':'Apasă „Caută acum” pentru prima verificare.'));
-  $('t3').querySelector('i').textContent=nu.length||'';
-  $('asc').replaceChildren(...nu.map(x=>card(x,1)));$('ascg').hidden=!!nu.length}
+  const{da,nu}=valide();if(fp&&!da.some(x=>x.p==fp))fp='';const dm=da.filter(x=>!fm||x.magazin==fm),v=dm.filter(x=>!fp||x.p==fp);
+  $('titlu').textContent=da.length?nr(da.length,'reducere','reduceri')+' la produsele tale':'Reducerile tale';
+  $('cand').textContent=stare&&stare.actualizat?'Verificat '+new Date(stare.actualizat).toLocaleString('ro',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. Se verifică singur zilnic, la prânz.':'Încă neverificat';
+  const nota=[];if(stare&&(stare.cazute||[]).length)nota.push('Ultima dată nu s-au putut citi: '+stare.cazute.join(', ')+'.');if(stare&&stare.ai_eroare)nota.push('Filtrul AI nu a răspuns ('+stare.ai_eroare+'), așa că am folosit unul mai simplu.');$('note').replaceChildren(...(nota.length?[el('p','nota',nota.join(' '))]:[]));
+  $('erou').replaceChildren();if(v.length>3&&v[0].procent){const h=el('div','top1'),t=el('div');t.append(el('div','et','Cea mai mare reducere'),leg(v[0]),pret(v[0]),el('div','loc '+v[0].magazin.toLowerCase(),v[0].magazin));h.append(poza(v[0]),t);$('erou').append(h)}
+  $('filtre').hidden=$('cat').hidden=!da.length;$('filtre').replaceChildren(...['',...M].map(m=>pil((m||'Toate')+' '+da.filter(x=>!m||x.magazin==m).length,fm==m,()=>{fm=m;arata()})));
+  const gr={};for(const x of dm)(gr[x.p]=gr[x.p]||[]).push(x);const ord=Object.entries(gr).sort((a,b)=>(b[1][0].procent||0)-(a[1][0].procent||0));
+  $('cat').replaceChildren(...ord.map(([n])=>pil(emo(n)+' '+titlu(n),fp==n,()=>{fp=fp==n?'':n;arata()})));
+  const z=$('oferte');z.replaceChildren();for(const[n,a]of ord){if(fp&&fp!=n)continue;const h=el('h2');h.append(emoS(emo(n)),el('span','',titlu(n)),el('span','cnt',a.length));const u=el('ul','grid'),k=fp?a.length:8;u.append(...a.slice(0,k).map(x=>card(x)));z.append(h,u);if(a.length>k)z.append(but('sec lat','Vezi toate cele '+a.length,()=>{fp=n;arata();scrollTo(0,0)}))}
+  if(!v.length)z.append(el('p','gol',!L.produse.length?'Adaugă câteva produse în Lista mea, apoi caută reduceri.':stare&&stare.actualizat?'Nicio reducere aici acum. Îți scriu pe Telegram când apare ceva.':'Apasă „Caută acum” pentru prima verificare.'));
+  $('t3').querySelector('i').textContent=nu.length||'';$('asc').replaceChildren(...nu.map(x=>card(x,1)));$('ascg').hidden=!!nu.length;
+  $('cate').textContent=nr(L.produse.length,'produs','produse');
+  $('lista').replaceChildren(...L.produse.map(p=>{const li=el('li'),b=but('prod',null,()=>detalii(p.n)),g=el('div','grow'),k=da.filter(x=>x.ps.includes(p.n)).length;g.append(el('strong','',titlu(p.n)),...rezumat(p).map(t=>el('span','',t)));b.append(emoS(emo(p.n)),g);if(k){const s=el('span','nr',k);s.setAttribute('aria-label',nr(k,'reducere','reduceri'));b.append(s)}li.append(b);return li}));
+  const am=new Set(L.produse.map(p=>cuv(p.n).join(' ')));$('sug').replaceChildren(...SUG.filter(s=>!am.has(cuv(s[1]).join(' '))).map(([e,n])=>but('pil',e+' '+n[0].toUpperCase()+n.slice(1),()=>adauga(n))));
+  const nec=L.produse.filter(p=>!(stare&&stare.cautate||[]).includes(p.n));$('nec').replaceChildren();if(nec.length&&!cautand){const d=el('div','nota');d.append(el('p','',nr(nec.length,'produs nou, necăutat încă.','produse noi, necăutate încă.')),but('prim','Caută acum',cauta));d.lastChild.style.marginTop='10px';$('nec').append(d)}
+  const ch=(id,k)=>$(id).replaceChildren(...L[k].map(m=>{const b=but('chip',m+'  ✕',()=>schimba(()=>{L[k]=L[k].filter(x=>x!=m)},'Am scos „'+m+'”'));b.setAttribute('aria-label','Scoate '+m);return b}));ch('bl','blocate');ch('ex','exclude')}
+function rezumat(p){const c=M.filter(m=>mg(p,m).on);if(!c.length)return['Oprit în toate magazinele'];const t=m=>{const x=mg(p,m);return x.da.length?x.da.join(', '):x.nu.length?'orice marcă, fără '+x.nu.join(', '):'orice marcă'};if(c.every(m=>t(m)=='orice marcă'))return[(c.length==M.length?'Toate magazinele':c.join(', '))+', orice marcă'];const g={};for(const m of c)(g[t(m)]=g[t(m)]||[]).push(m);return Object.entries(g).map(([k,v])=>v.join(', ')+': '+k)}
+function deschide(e,t){$('de').textContent=e;$('dt').textContent=t;if(!$('dlg').open)$('dlg').showModal()}
+function detalii(n){const p=pr(n);if(!p)return;deschide(emo(n),titlu(n));const z=$('db'),sus=$('dlg').scrollTop;z.replaceChildren(el('p','mut leg','Apasă pe o marcă: o dată dacă îți place, de două ori dacă n-o vrei.'));
+  for(const m of M){const c=mg(p,m),d=el('div','mag'),h=but('mh',null,()=>{schimba(()=>{c.on=!c.on});detalii(n)});h.setAttribute('role','switch');h.setAttribute('aria-checked',c.on);h.append(el('span','',m),el('span','sw'));d.append(h);
+    if(c.on){d.append(el('p','mut',c.da.length?'Vezi doar '+c.da.join(', ')+'.':c.nu.length?'Vezi toate mărcile, fără '+c.nu.join(', ')+'.':'Vezi toate mărcile.'));
+      const are=(l,x)=>l.some(y=>chei(y).join(' ')==chei(x).join(' ')),stiute=((stare&&stare.marci&&stare.marci[n])||{})[m]||[],toate=[...c.da,...c.nu,...stiute.filter(x=>!are([...c.da,...c.nu,...L.blocate],x)).sort((a,b)=>a.localeCompare(b,'ro'))];
+      const cs=el('div','chips');for(const x of toate){const st=are(c.da,x)?'da':are(c.nu,x)?'nu':'',b=but('chip '+st,(st=='da'?'♥ ':st=='nu'?'✕ ':'')+x,()=>{schimba(()=>{const f=l=>l.filter(y=>chei(y).join(' ')!=chei(x).join(' '));c.da=f(c.da);c.nu=f(c.nu);if(!st)c.da.push(x);else if(st=='da')c.nu.push(x)});detalii(n)});b.setAttribute('aria-label',x+', '+(st=='da'?'îmi place':st=='nu'?'nu vreau':'neutru'));cs.append(b)}
+      if(toate.length)d.append(cs);else d.append(el('p','mut',stare&&(stare.cautate||[]).includes(n)?'Mărcile apar aici când le găsesc la reducere.':'Mărcile apar după prima căutare.'));
+      const f=el('form'),i=el('input');i.placeholder='Altă marcă care îți place';i.setAttribute('aria-label','Altă marcă la '+m);f.append(i,el('button','sec','Adaugă'));f.onsubmit=e=>{e.preventDefault();const x=curat(i.value);if(x&&!are(c.da,x)){schimba(()=>{c.nu=c.nu.filter(y=>!are([x],y));c.da.push(x)});detalii(n)}};d.append(f)}z.append(d)}
+  if((p.fara||[]).length){const cs=el('div','chips');for(const x of p.fara)cs.append(but('chip','fără '+x+'  ✕',()=>{schimba(()=>{p.fara=p.fara.filter(y=>y!=x)});detalii(n)}));z.append(cs)}
+  z.append(but('sterge','Șterge din listă',()=>{$('dlg').close();schimba(()=>{L.produse=L.produse.filter(q=>q.n!=n)},'Am șters „'+titlu(n)+'”')}));$('dlg').scrollTop=sus}
+function optiuni(x){const p=pr(x.p),c=mg(p,x.magazin),z=$('db'),t=titlu(x.p);deschide(emo(x.p),x.nume);z.replaceChildren();
+  const o=(a,b,f)=>{const k=but('opt',a,()=>{$('dlg').close();f()});if(b)k.append(el('span','mut',b));z.append(k)};
+  if(x.marca){const m=x.marca,f=l=>l.filter(y=>chei(y).join(' ')!=chei(m).join(' '));
+    if(!eMarca(c.da,m,''))o('♥ Îmi place '+m,c.da.length?'O adaugă la preferatele de la '+x.magazin:'La '+x.magazin+' vei vedea doar mărcile preferate la „'+t+'”',()=>schimba(()=>{c.nu=f(c.nu);c.da.push(m)},m+' e la preferate'));
+    o('Nu vreau '+m+' la „'+t+'”','În niciun magazin',()=>schimba(()=>{for(const k of M){const q=mg(p,k);q.da=f(q.da);q.nu=[...f(q.nu),m]}},'Gata, fără '+m+' la „'+t+'”'));
+    o('Blochează '+m+' peste tot','La toate produsele din listă',()=>schimba(()=>{L.blocate=[...f(L.blocate),m]},m+' e blocată peste tot'))}
+  o('Nu e ce caut','Ascunde produsul și învață filtrul',()=>corecteaza(x.nume,'ascunde','Ascuns. Țin minte pentru data viitoare.'));
+  o('Setări pentru „'+t+'”','',()=>detalii(x.p))}
+const curat=t=>t.replace(/\s+/g,' ').trim().slice(0,80);
+function adauga(n){n=curat(n).toLowerCase();if(!cuv(n).length)return spune('Scrie numele produsului.',{bad:1});if(pr(n)){spune('Îl ai deja în listă');return detalii(n)}
+  schimba(()=>L.produse.unshift({n,fara:[],mag:Object.fromEntries(M.map(m=>[m,{on:true,da:[],nu:[]}]))}));spune('Am adăugat „'+n+'”',{b:'Alege magazine',f:()=>detalii(n)})}
 function tab(n){scrollTo(0,0);for(const i of[1,2,3]){$('t'+i).setAttribute('aria-selected',i==n);$('p'+i).hidden=i!=n}}
-async function cauta(){const b=$('cauta'),v=stare&&stare.actualizat;b.disabled=true;b.textContent='Caut...';$('load').hidden=false;let fi=0;const ft=setInterval(()=>$('lt').textContent=FRAZE[++fi%FRAZE.length],6000);$('lt').textContent=FRAZE[0];
-  try{await coada;const rp=await gh('');await gh('/actions/workflows/reduceri.yml/dispatches',{method:'POST',body:JSON.stringify({ref:rp.default_branch})});
-    let ok=0;
-    for(let i=0;i<40&&!ok;i++){await new Promise(r=>setTimeout(r,window.PAS||12000));if(!cfg)return;try{await iaStare()}catch(e){if(e.s)throw e}ok=stare&&stare.actualizat&&stare.actualizat!=v}
-    if(ok){oferte();spune('Gata, reducerile sunt la zi')}else spune('Durează mai mult decât de obicei. Verifică pe GitHub, la Actions.',1)
-  }catch(e){spune(e.message,1)}finally{clearInterval(ft);$('load').hidden=true;b.disabled=false;b.textContent='Caută acum'}}
-async function porneste(){$('login').hidden=!!cfg;$('app').hidden=$('iesi').hidden=$('nav').hidden=!cfg;
-  if(!cfg){const h=location.hostname;$('repo').value=(h.endsWith('.github.io')?h.slice(0,-10):'raresistode')+'/reduceri';return}
-  spune('Se încarcă...',0,1);try{await Promise.all([iaLista(),iaStare(),iaCor()]);mem.set(cfg);$('st').hidden=true;tab(lista.length?1:2);arata()}
-  catch(e){spune(e.message,1);if(e.s){cfg=null;if(e.s==401)mem.set(null);porneste()}}}
+async function cauta(){if(cautand)return;tab(1);const b=$('cauta'),v=stare&&stare.actualizat;cautand=true;b.disabled=true;b.textContent='Caut...';$('load').hidden=false;let i=0;$('lt').textContent=FRAZE[0];const ft=setInterval(()=>$('lt').textContent=FRAZE[++i%4],7000);arata();
+  try{scrie();await coada;const rp=await gh('');await gh('/actions/workflows/reduceri.yml/dispatches',{method:'POST',body:JSON.stringify({ref:rp.default_branch})});let ok=0;
+    for(let k=0;k<55&&!ok;k++){await new Promise(r=>setTimeout(r,window.PAS||12000));if(!cfg)return;try{const t=await ia('stare.json');if(t)stare=JSON.parse(t)}catch(e){if(e.s)throw e}ok=stare&&stare.actualizat&&stare.actualizat!=v}
+    ok?spune('Gata, reducerile sunt la zi'):spune('Durează mai mult decât de obicei. Verifică pe GitHub, la Actions.',{bad:1})
+  }catch(e){spune(e.message,{bad:1})}finally{cautand=false;clearInterval(ft);$('load').hidden=true;b.disabled=false;b.textContent='Caută acum';if(cfg)arata()}}
+async function porneste(){$('login').hidden=!!cfg;$('app').hidden=$('nav').hidden=true;if(!cfg){const h=location.hostname;$('repo').value=(h.endsWith('.github.io')?h.slice(0,-10):'raresistode')+'/reduceri';return}
+  spune('Se încarcă...',{stai:1});try{await incarca();mem.set(cfg);$('st').hidden=true;$('app').hidden=$('nav').hidden=false;tab(L.produse.length?1:2);arata()}catch(e){if(e.s==401){cfg=null;mem.set(null);porneste()}else if(!mem.get()){cfg=null;porneste()}spune(e.message,{bad:1,...(cfg?{b:'Reîncearcă',f:porneste,stai:1}:{})})}}
 $('fl').onsubmit=e=>{e.preventDefault();cfg={repo:$('repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),tok:$('tok').value.trim()};$('tok').value='';porneste()};
-$('iesi').onclick=()=>{if(confirm('Deconectezi pagina de pe acest dispozitiv?')){cfg=null;mem.set(null);porneste()}};
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('cauta').onclick=cauta;$('renunta').onclick=goleste;
-$('fp').onsubmit=e=>{e.preventDefault();const n=igiena($('nume').value).replace(/^[-•\s]+/,'');if(!/[\p{L}\d]/u.test(n)||n.toLowerCase()=='exclude')return spune('Scrie numele produsului.',1);
-  const p={n,m:parti($('marci').value),f:parti($('fara').value),s:[...alese]};const nou=edit<0;nou?lista.push(p):lista[edit]=p;goleste();salveaza(nou?'Am adăugat „'+n+'”. Apasă „Caută acum” la Reduceri.':'Am salvat')};
-$('fe').onsubmit=e=>{e.preventDefault();exclude=parti($('excl').value);document.activeElement.blur();salveaza('Am salvat')};
+$('iesi').onclick=()=>{if(confirm('Deconectezi aplicația de pe acest dispozitiv?')){cfg=null;mem.set(null);porneste()}};
+for(const i of[1,2,3])$('t'+i).onclick=()=>tab(i);$('cauta').onclick=cauta;$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};$('dlg').onclose=()=>document.body.append($('st'));
+$('fp').onsubmit=e=>{e.preventDefault();adauga($('nume').value);$('nume').value=''};
+$('fb').onsubmit=e=>{e.preventDefault();const m=curat($('blin').value);$('blin').value='';if(chei(m).length&&!L.blocate.includes(m))schimba(()=>L.blocate.push(m),m+' e blocată peste tot')};
+$('fe').onsubmit=e=>{e.preventDefault();const m=curat($('exin').value);$('exin').value='';if(chei(m).length&&!L.exclude.includes(m))schimba(()=>L.exclude.push(m),'Nu mai arăt „'+m+'”')};
+addEventListener('visibilitychange',()=>{if(document.hidden)return cfg&&L&&scrie();if(cfg&&L&&!murdar&&!cautand&&!$('dlg').open)coada.then(incarca).then(arata).catch(()=>{})});
 cfg=mem.get();porneste();
 </script>
 </body>
