@@ -43,7 +43,7 @@ main{padding-top:26px!important;padding-bottom:60px!important}
 .fav{position:absolute;left:10px;bottom:8px;background:#def5ea;color:#0a7048;font-weight:650;font-size:13px;border-radius:8px;padding:2px 8px}.card.f{border-color:var(--da)}
 .pct{position:absolute;right:4px;top:4px;color:#454c70;min-width:44px;padding:0;font-size:22px;line-height:1}
 .txt{padding:12px 12px 14px;display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;border-top:1px solid var(--line)}
-.loc{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;font-weight:550}.loc::before{content:"";width:8px;height:8px;border-radius:50%;background:#e10915}.loc.lidl::before{background:#0a6be0}.loc.auchan::before{background:#12a05c}.top1 .loc::before{outline:2px solid #fff}
+.loc{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;font-weight:550}.loc::before{content:"";width:8px;height:8px;border-radius:50%;background:#e10915}.loc.lidl::before{background:#0a6be0}.loc.auchan::before{background:#12a05c}.loc.mega::before{background:#f08a00}.top1 .loc::before{outline:2px solid #fff}
 .nume{color:inherit;text-decoration:none;font-size:15px;line-height:1.3;margin:5px 0 10px;overflow-wrap:anywhere}a.nume:hover{text-decoration:underline}
 .pret{margin-top:auto;display:inline-flex;align-items:flex-start;background:var(--gal);color:#10163a;border-radius:8px;padding:4px 9px;line-height:1;font-variant-numeric:tabular-nums}
 .pret b{font-size:26px;font-weight:800;letter-spacing:-.03em}.pret sup{font-size:13px;font-weight:800;margin:1px 4px 0 2px;line-height:1}.pret small{font-size:12px;align-self:flex-end;margin-bottom:2px}.pret s{font-size:13px;align-self:flex-end;margin:0 0 2px 8px}
@@ -102,7 +102,7 @@ dialog{margin:auto 0 0;max-width:none;border-radius:24px 24px 0 0}.cap .prim{wid
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><span class="emo" id="de" aria-hidden="true"></span><h2 id="dt"></h2><button id="dx" class="sec" style="margin-right:12px">Gata</button></div><div class="db" id="db"></div></dialog>
 <div id="st" role="status" hidden></div>
 <script>
-const $=i=>document.getElementById(i),M=['Kaufland','Lidl','Auchan'],FRAZE=['Răsfoiesc ofertele Kaufland...','Trec pe la Lidl...','Caut fiecare produs la Auchan...','Aleg ce ți se potrivește...'],SUG=[['🍝','paste'],['🥛','lapte'],['🥚','ouă'],['🍚','orez'],['☕','cafea'],['🧀','cașcaval'],['🍗','piept de pui'],['🥩','carne tocată'],['🧈','unt'],['🍶','iaurt'],['🧻','hârtie igienică'],['🧺','detergent rufe']];
+const $=i=>document.getElementById(i),M=['Kaufland','Lidl','Mega Image','Auchan'],FRAZE=['Răsfoiesc ofertele Kaufland...','Trec pe la Lidl...','Verific Mega Image...','Caut fiecare produs la Auchan...','Aleg ce ți se potrivește...'],SUG=[['🍝','paste'],['🥛','lapte'],['🥚','ouă'],['🍚','orez'],['☕','cafea'],['🧀','cașcaval'],['🍗','piept de pui'],['🥩','carne tocată'],['🧈','unt'],['🍶','iaurt'],['🧻','hârtie igienică'],['🧺','detergent rufe']];
 let cfg=null,L=null,sha={},stare=null,cor={arata:{},ascunde:{}},fm='',fp='',coada=Promise.resolve(),tst,tsv,murdar=false,cautand=false;
 const mem={get(){try{return JSON.parse(localStorage.getItem('reduceri'))}catch{return null}},set(v){try{v?localStorage.setItem('reduceri',JSON.stringify(v)):localStorage.removeItem('reduceri')}catch{}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},but=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b},emoS=x=>{const e=el('span','emo',x);e.setAttribute('aria-hidden','true');return e};
@@ -116,7 +116,7 @@ function pune(f,t,m){coada=coada.then(async()=>{const p=()=>gh('/contents/'+f,{m
 const IGN=new Set(['de','cu','la','si','din','orice','marca']),cuv=t=>(t||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[a-z0-9]+/g)||[],chei=t=>cuv(t).filter(c=>!IGN.has(c));
 const contine=(c,t)=>{const v=chei(c),g=cuv(t);return v.length>0&&v.every(a=>g.some(b=>b==a||(a.length>4&&b.startsWith(a))))};
 const eMarca=(l,m,n)=>l.some(x=>{const a=chei(x).join(' ');return(a&&a==chei(m).join(' '))||contine(x,n)});
-const mg=(p,m)=>p.mag[m]||(p.mag[m]={on:true,da:[],nu:[]});
+const mg=(p,m)=>p.mag[m]||(p.mag[m]=m=='Mega Image'&&p.mag.Auchan?JSON.parse(JSON.stringify(p.mag.Auchan)):{on:true,da:[],nu:[]});
 const vrea=(p,x)=>{const c=mg(p,x.magazin);return c.on&&!eMarca([...c.nu,...L.blocate],x.marca,x.nume)&&!(p.fara||[]).some(f=>contine(f,x.nume))&&(!c.da.length||c.doar===false||eMarca(c.da,x.marca,x.nume))},fav=(p,x)=>eMarca(mg(p,x.magazin).da,x.marca,x.nume),inima=(c,m)=>{if(!c.da.length)c.doar=false;c.da.push(m)};
 const pr=n=>L.produse.find(p=>p.n==n),info=n=>(stare&&stare.ai_nume&&stare.ai_nume[n])||{},titlu=n=>info(n).titlu||n[0].toUpperCase()+n.slice(1),emo=n=>info(n).emoji||(SUG.find(s=>s[1]==n)||['🛒'])[0];
 function dinText(t){const r={},ex=[];for(let l of t.replace(/^\ufeff/,'').split('\n')){l=l.split('#')[0].trim().replace(/^[-•\s]+/,'');const i=l.indexOf(':'),n=(i<0?l:l.slice(0,i)).trim().toLowerCase(),b=i<0?[]:l.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean);if(n=='exclude')ex.push(...b.map(x=>x.replace(/^-\s*/,'')));else if(cuv(n).length)(r[n]=r[n]||[]).push([b.filter(x=>!/^[-@]/.test(x)),b.filter(x=>x[0]=='-').map(x=>x.slice(1).trim()),b.filter(x=>x[0]=='@').map(x=>x.slice(1).trim().toLowerCase())])}
@@ -134,7 +134,7 @@ function pret(x){const p=el('div','pret'),[l,b]=String(x.pret).split(',');p.setA
 function poza(x){const w=el('div','poza'),e=emoS(emo(x.p));w.append(e);if(/^https:\/\//.test(x.img||'')){const i=el('img');i.loading='lazy';i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>e.remove();i.onerror=()=>i.remove();i.src=x.img;w.append(i)}if(x.procent)w.append(el('span','red','-'+x.procent+'%'));if(x.fav)w.append(el('span','fav','♥ Favorit'));return w}
 function leg(x){const u=/^https:\/\//.test(x.link||''),n=el(u?'a':'div','nume',x.nume);if(u){n.href=x.link;n.target='_blank';n.rel='noopener noreferrer'}return n}
 function card(x,asc){const c=el('li','card'+(x.fav?' f':'')),t=el('div','txt');c.append(poza(x));t.append(el('span','loc '+x.magazin.toLowerCase(),x.magazin),leg(x),pret(x));
-  const d=[x.card&&'Doar cu '+x.card,x.valabil&&'până pe '+x.valabil.split('-').pop().trim().replace(/\.$/,'')].filter(Boolean).join(', ');if(d)t.append(el('div','mut',d[0].toUpperCase()+d.slice(1)));
+  const d=[x.promo,x.card&&!/connect/i.test(x.promo||'')&&'Doar cu '+x.card,x.valabil&&'până pe '+x.valabil.split('-').pop().trim().replace(/\.$/,'')].filter(Boolean).join(', ');if(d)t.append(el('div','mut',d[0].toUpperCase()+d.slice(1)));
   if(asc)t.append(but('sec lat','Adu înapoi',()=>corecteaza(x.nume,'arata','Îl vezi iar la reduceri')));else{const b=but('pct','⋯',()=>optiuni(x));b.setAttribute('aria-label','Opțiuni pentru '+x.nume);c.append(b)}c.append(t);return c}
 function pil(txt,on,f){const b=but('pil',txt,f);b.setAttribute('aria-pressed',on);return b}
 function arata(){
@@ -180,7 +180,7 @@ const curat=t=>t.replace(/\s+/g,' ').trim().slice(0,80);
 function adauga(n){n=curat(n).toLowerCase();if(!cuv(n).length)return spune('Scrie numele produsului.',{bad:1});if(pr(n)){spune('Îl ai deja în listă');return detalii(n)}
   schimba(()=>L.produse.unshift({n,fara:[],mag:Object.fromEntries(M.map(m=>[m,{on:true,da:[],nu:[]}]))}));spune('Am adăugat „'+n+'”',{b:'Alege magazine',f:()=>detalii(n)})}
 function tab(n){scrollTo(0,0);for(const i of[1,2,3]){$('t'+i).setAttribute('aria-selected',i==n);$('p'+i).hidden=i!=n}}
-async function cauta(){if(cautand)return;tab(1);const b=$('cauta'),v=stare&&stare.actualizat;cautand=true;b.disabled=true;b.textContent='Caut...';$('load').hidden=false;let i=0;$('lt').textContent=FRAZE[0];const ft=setInterval(()=>$('lt').textContent=FRAZE[++i%4],7000);arata();
+async function cauta(){if(cautand)return;tab(1);const b=$('cauta'),v=stare&&stare.actualizat;cautand=true;b.disabled=true;b.textContent='Caut...';$('load').hidden=false;let i=0;$('lt').textContent=FRAZE[0];const ft=setInterval(()=>$('lt').textContent=FRAZE[++i%FRAZE.length],7000);arata();
   try{scrie();await coada;const rp=await gh('');await gh('/actions/workflows/reduceri.yml/dispatches',{method:'POST',body:JSON.stringify({ref:rp.default_branch})});let ok=0;
     for(let k=0;k<55&&!ok;k++){await new Promise(r=>setTimeout(r,window.PAS||12000));if(!cfg)return;try{const t=await ia('stare.json');if(t)stare=JSON.parse(t)}catch(e){if(e.s)throw e}ok=stare&&stare.actualizat&&stare.actualizat!=v}
     ok?spune('Gata, reducerile sunt la zi'):spune('Durează mai mult decât de obicei. Verifică pe GitHub, la Actions.',{bad:1})
